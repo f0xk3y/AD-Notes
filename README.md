@@ -7,8 +7,7 @@
   </picture>
 </a>
 
-[![Read in English](https://img.shields.io/badge/Read_in-English-0a5a7d?style=for-the-badge)](https://f0xk3y.github.io/AD-Notes/en/)
-[![اقرأ بالعربي](https://img.shields.io/badge/اقرأ-بالعربي-0a5a7d?style=for-the-badge)](https://f0xk3y.github.io/AD-Notes/)
+<a href="https://f0xk3y.github.io/AD-Notes/en/"><img src="docs/read-en.png" alt="Read in English" height="40"></a>&nbsp;&nbsp;<a href="https://f0xk3y.github.io/AD-Notes/"><img src="docs/read-ar.png" alt="اقرأ بالعربي" height="40"></a>
 
 ![9 notes](https://img.shields.io/badge/notes-9-4d606b)
 ![506 sections](https://img.shields.io/badge/sections-506-4d606b)
@@ -44,17 +43,17 @@ flowchart LR
 
 ## The notes
 
-| Note | What it covers | Read |
-|---|---|---|
-| **Enumeration** | Users, computers, ACLs, GPOs and trusts, with PowerView and the AD Module side by side | [EN](https://f0xk3y.github.io/AD-Notes/en/AD-Enumeration-Cheatsheet.html) · [AR](https://f0xk3y.github.io/AD-Notes/AD-Enumeration-Cheatsheet.html) |
-| **Windows Local PrivEsc** | Stored passwords, privileges, services, tasks and DLLs, up to SYSTEM | [EN](https://f0xk3y.github.io/AD-Notes/en/Windows-Local-PrivEsc.html) · [AR](https://f0xk3y.github.io/AD-Notes/Windows-Local-PrivEsc.html) |
-| **AD Privilege Escalation** | Kerberoasting, AS-REP, gMSA, dMSA, LAPS, Shadow Credentials and GPO | [EN](https://f0xk3y.github.io/AD-Notes/en/AD-Privilege-Escalation.html) · [AR](https://f0xk3y.github.io/AD-Notes/AD-Privilege-Escalation.html) |
-| **Lateral Movement** | Moving between machines and reusing credentials | [EN](https://f0xk3y.github.io/AD-Notes/en/AD-Lateral-Movement.html) · [AR](https://f0xk3y.github.io/AD-Notes/AD-Lateral-Movement.html) |
-| **Credential Dumping** | LSASS, SAM, LSA Secrets, NTDS.dit and DCSync | [EN](https://f0xk3y.github.io/AD-Notes/en/AD-Credential-Dumping.html) · [AR](https://f0xk3y.github.io/AD-Notes/AD-Credential-Dumping.html) |
-| **Kerberos Delegation** | Unconstrained, Constrained and RBCD | [EN](https://f0xk3y.github.io/AD-Notes/en/AD-Kerberos-Delegation.html) · [AR](https://f0xk3y.github.io/AD-Notes/AD-Kerberos-Delegation.html) |
-| **Domain Persistence** | Forged tickets, DSRM, AdminSDHolder and ACL backdoors | [EN](https://f0xk3y.github.io/AD-Notes/en/AD-Domain-Persistence.html) · [AR](https://f0xk3y.github.io/AD-Notes/AD-Domain-Persistence.html) |
-| **Trusts and Cross-Forest** | From child to parent, and from one forest to another | [EN](https://f0xk3y.github.io/AD-Notes/en/AD-Trusts-Cross-Forest.html) · [AR](https://f0xk3y.github.io/AD-Notes/AD-Trusts-Cross-Forest.html) |
-| **Operational Tips** | Loading and moving tools, pivoting and dealing with protections | [EN](https://f0xk3y.github.io/AD-Notes/en/AD-Operational-Tips.html) · [AR](https://f0xk3y.github.io/AD-Notes/AD-Operational-Tips.html) |
+| Note | What it covers | English | العربية |
+|---|---|---|---|
+| **Enumeration** | Users, computers, ACLs, GPOs and trusts, with PowerView and the AD Module side by side | [Read](https://f0xk3y.github.io/AD-Notes/en/AD-Enumeration-Cheatsheet.html) | [اقرأ](https://f0xk3y.github.io/AD-Notes/AD-Enumeration-Cheatsheet.html) |
+| **Windows Local PrivEsc** | Stored passwords, privileges, services, tasks and DLLs, up to SYSTEM | [Read](https://f0xk3y.github.io/AD-Notes/en/Windows-Local-PrivEsc.html) | [اقرأ](https://f0xk3y.github.io/AD-Notes/Windows-Local-PrivEsc.html) |
+| **AD Privilege Escalation** | Kerberoasting, AS-REP, gMSA, dMSA, LAPS, Shadow Credentials and GPO | [Read](https://f0xk3y.github.io/AD-Notes/en/AD-Privilege-Escalation.html) | [اقرأ](https://f0xk3y.github.io/AD-Notes/AD-Privilege-Escalation.html) |
+| **Lateral Movement** | Moving between machines and reusing credentials | [Read](https://f0xk3y.github.io/AD-Notes/en/AD-Lateral-Movement.html) | [اقرأ](https://f0xk3y.github.io/AD-Notes/AD-Lateral-Movement.html) |
+| **Credential Dumping** | LSASS, SAM, LSA Secrets, NTDS.dit and DCSync | [Read](https://f0xk3y.github.io/AD-Notes/en/AD-Credential-Dumping.html) | [اقرأ](https://f0xk3y.github.io/AD-Notes/AD-Credential-Dumping.html) |
+| **Kerberos Delegation** | Unconstrained, Constrained and RBCD | [Read](https://f0xk3y.github.io/AD-Notes/en/AD-Kerberos-Delegation.html) | [اقرأ](https://f0xk3y.github.io/AD-Notes/AD-Kerberos-Delegation.html) |
+| **Domain Persistence** | Forged tickets, DSRM, AdminSDHolder and ACL backdoors | [Read](https://f0xk3y.github.io/AD-Notes/en/AD-Domain-Persistence.html) | [اقرأ](https://f0xk3y.github.io/AD-Notes/AD-Domain-Persistence.html) |
+| **Trusts and Cross-Forest** | From child to parent, and from one forest to another | [Read](https://f0xk3y.github.io/AD-Notes/en/AD-Trusts-Cross-Forest.html) | [اقرأ](https://f0xk3y.github.io/AD-Notes/AD-Trusts-Cross-Forest.html) |
+| **Operational Tips** | Loading and moving tools, pivoting and dealing with protections | [Read](https://f0xk3y.github.io/AD-Notes/en/AD-Operational-Tips.html) | [اقرأ](https://f0xk3y.github.io/AD-Notes/AD-Operational-Tips.html) |
 
 ## In numbers
 
