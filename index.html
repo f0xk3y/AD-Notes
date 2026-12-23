@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نوتات AD</title>
+<meta name="description" content="نوتات Active Directory لـ CRTP و CRTE، مترتبة بترتيب الهجوم. كل تكنيك بفكرته وأوامره وأدواته ومستوى الـ OPSEC بتاعه.">
+<link rel="alternate" hreflang="en" href="en/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="نوتات AD">
+<meta property="og:description" content="نوتات Active Directory لـ CRTP و CRTE، مترتبة بترتيب الهجوم. كل تكنيك بفكرته وأوامره وأدواته ومستوى الـ OPSEC بتاعه.">
+<meta property="og:url" content="https://f0xk3y.github.io/AD-Notes/">
+<meta property="og:image" content="https://f0xk3y.github.io/AD-Notes/docs/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="homepage" data-base="" data-ui="{&quot;lang&quot;:&quot;ar&quot;,&quot;copied&quot;:&quot;اتنسخ&quot;,&quot;copyFail&quot;:&quot;انسخ يدوي&quot;,&quot;none&quot;:&quot;مفيش نتايج لـ «{q}». جرّب كلمة أقصر أو الاسم الإنجليزي.&quot;,&quot;other&quot;:&quot;دوّر في النسخة الإنجليزي&quot;,&quot;count&quot;:&quot;{n} نتيجة&quot;,&quot;first&quot;:&quot;أول {m} من {n} نتيجة&quot;,&quot;fail&quot;:&quot;ملف البحث متحمّلش. اتأكد إن فولدر assets جنب الصفحة.&quot;}">
+<svg class="sprite" aria-hidden="true"><symbol id="i-git" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></symbol>
+<symbol id="i-search" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M13.5 13.5 18 18M8.5 15a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M2 5h16M2 10h16M2 15h16"/></symbol>
+<symbol id="i-theme" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 3a7 7 0 0 1 0 14Z"/></symbol></svg>
+<a class="skip" href="#main">روح للمحتوى</a>
+<header class="bar">
+
+<a class="brand" href="index.html">نوتات AD</a>
+<button type="button" class="ib find" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-search"/></svg><span>ابحث في النوتات</span><kbd>/</kbd></button>
+<button type="button" class="ib theme" aria-label="غيّر الوضع الفاتح أو الغامق" title="غيّر الوضع الفاتح أو الغامق"><svg aria-hidden="true"><use href="#i-theme"/></svg></button>
+<a class="lang" href="en/index.html" lang="en" hreflang="en">English</a>
+</header>
+<main id="main" class="home" tabindex="-1">
+<div class="hero"><h1>من يوزر عادي للفورست كله</h1><p>نوتات Active Directory لـ CRTP و CRTE، مترتبة بترتيب الهجوم. كل تكنيك بفكرته وأوامره وأدواته ومستوى الـ OPSEC بتاعه.</p>
+<div class="homefind"><label for="q">ابحث في النوتات</label><div><svg aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="مثلًا: RBCD أو DCSync أو باسورد"></div><p class="count" role="status"></p><ol class="results"></ol></div>
+<p class="resume" hidden>كمّل من <a></a></p></div>
+<ol class="path big">
+<li class="band b1"><div class="head"><h2>معاك يوزر عادي</h2><p>أول الطريق: يوزر دومين من غير أي صلاحيات خاصة.</p></div><ol><li><a href="AD-Enumeration-Cheatsheet.html"><h3 dir="ltr">Enumeration</h3><p>تعرف كل حاجة عن الدومين: اليوزرز والأجهزة والـ ACLs والـ GPOs والـ trusts، بـ PowerView و AD Module جنب بعض.</p><small>107 قسم</small></a></li><li><a href="Windows-Local-PrivEsc.html"><h3 dir="ltr">Windows Local PrivEsc</h3><p>من يوزر عادي على جهاز ويندوز لـ SYSTEM: باسوردات متخزنة و privileges وخدمات و tasks و DLLs.</p><small>160 قسم</small></a></li><li><a href="AD-Privilege-Escalation.html"><h3 dir="ltr">AD Privilege Escalation</h3><p>ترفع صلاحياتك جوه الدومين: Kerberoasting و AS-REP و gMSA و dMSA و LAPS و Shadow Credentials و GPO.</p><small>49 قسم</small></a></li></ol></li>
+<li class="band b2"><div class="head"><h2>إنت أدمن على جهاز</h2><p>كل جهاز بتدخله ممكن يكون عليه credentials أقوى من اللي معاك.</p></div><ol><li><a href="AD-Lateral-Movement.html"><h3 dir="ltr">Lateral Movement</h3><p>تتنقّل من جهاز لجهاز وتعيد استخدام الـ credentials لحد ما توصل لأدمن الدومين.</p><small>18 قسم</small></a></li><li><a href="AD-Credential-Dumping.html"><h3 dir="ltr">Credential Dumping</h3><p>تطلّع الـ credentials من LSASS و SAM و LSA Secrets و NTDS.dit، ومعاها DCSync.</p><small>16 قسم</small></a></li><li><a href="AD-Kerberos-Delegation.html"><h3 dir="ltr">Kerberos Delegation</h3><p>تستغل الـ delegation بأنواعه التلاتة: Unconstrained و Constrained و RBCD.</p><small>35 قسم</small></a></li></ol></li>
+<li class="band b3"><div class="head"><h2>إنت Domain Admin</h2><p>تثبّت وصولك، وبعدين تكمّل لباقي الفورست.</p></div><ol><li><a href="AD-Domain-Persistence.html"><h3 dir="ltr">Domain Persistence</h3><p>تحافظ على وصولك بعد Domain Admin: التذاكر المزوّرة و DSRM و AdminSDHolder والـ ACL backdoors.</p><small>63 قسم</small></a></li><li><a href="AD-Trusts-Cross-Forest.html"><h3 dir="ltr">Trusts and Cross-Forest</h3><p>تعدّي من الـ child للـ parent، ومن فورست لفورست تاني عن طريق الـ trusts.</p><small>29 قسم</small></a></li></ol></li>
+<li class="band b0"><div class="head"><h2>في أي مرحلة</h2><p>أدوات ونصايح مش مرتبطة بخطوة معيّنة.</p></div><ol><li><a href="AD-Operational-Tips.html"><h3 dir="ltr">Operational Tips</h3><p>تحميل الأدوات ونقلها والـ pivoting والتعامل مع الحمايات. هتحتاجها في كل مرحلة.</p><small>20 قسم</small></a></li></ol></li>
+</ol>
+<section class="key"><h2>مستويات الـ OPSEC</h2><dl><div><dt><span class="sig low"></span>هادي</dt><dd>صعب يتكشف، قريب من ترافيك الإدارة العادي.</dd></div><div><dt><span class="sig med"></span>متوسط</dt><dd>ممكن يتسجّل في MDI أو SIEM.</dd></div><div><dt><span class="sig high"></span>صاخب</dt><dd>بيتكشف بسهولة من MDI أو EDR أو الـ Event Logs.</dd></div></dl><p>للاستخدام في اللابات والاختبارات المصرّح بيها بس.</p></section>
+</main>
+<dialog class="search" aria-label="ابحث في النوتات"><form method="dialog"><input type="search" autocomplete="off" spellcheck="false" placeholder="مثلًا: RBCD أو DCSync أو باسورد" aria-label="ابحث في النوتات"><button>اقفل</button></form><p class="count" role="status"></p><ol class="results"></ol></dialog>
+<dialog class="zoom" aria-label="الصورة مكبّرة"><form method="dialog"><button>اقفل</button></form><div tabindex="0"><img alt=""></div></dialog>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

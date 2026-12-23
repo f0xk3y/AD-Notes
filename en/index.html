@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AD notes</title>
+<meta name="description" content="Active Directory notes for CRTP and CRTE, in the order of an attack. Each technique has its idea, commands, tools and OPSEC level.">
+<link rel="alternate" hreflang="ar" href="../index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AD notes">
+<meta property="og:description" content="Active Directory notes for CRTP and CRTE, in the order of an attack. Each technique has its idea, commands, tools and OPSEC level.">
+<meta property="og:url" content="https://f0xk3y.github.io/AD-Notes/en/">
+<meta property="og:image" content="https://f0xk3y.github.io/AD-Notes/docs/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="homepage" data-base="../" data-ui="{&quot;lang&quot;:&quot;en&quot;,&quot;copied&quot;:&quot;Copied&quot;,&quot;copyFail&quot;:&quot;Copy by hand&quot;,&quot;none&quot;:&quot;No results for “{q}”. Try a shorter word or the technique’s name.&quot;,&quot;other&quot;:&quot;Search the Arabic version&quot;,&quot;count&quot;:&quot;{n} results&quot;,&quot;first&quot;:&quot;First {m} of {n} results&quot;,&quot;fail&quot;:&quot;The search file did not load. Check that the assets folder is next to the pages.&quot;}">
+<svg class="sprite" aria-hidden="true"><symbol id="i-git" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></symbol>
+<symbol id="i-search" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M13.5 13.5 18 18M8.5 15a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M2 5h16M2 10h16M2 15h16"/></symbol>
+<symbol id="i-theme" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 3a7 7 0 0 1 0 14Z"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+
+<a class="brand" href="index.html">AD notes</a>
+<button type="button" class="ib find" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-search"/></svg><span>Search the notes</span><kbd>/</kbd></button>
+<button type="button" class="ib theme" aria-label="Switch between light and dark" title="Switch between light and dark"><svg aria-hidden="true"><use href="#i-theme"/></svg></button>
+<a class="lang" href="../index.html" lang="ar" hreflang="ar">العربية</a>
+</header>
+<main id="main" class="home" tabindex="-1">
+<div class="hero"><h1>From a normal user to the whole forest</h1><p>Active Directory notes for CRTP and CRTE, in the order of an attack. Each technique has its idea, commands, tools and OPSEC level.</p>
+<div class="homefind"><label for="q">Search the notes</label><div><svg aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="For example RBCD, DCSync or password"></div><p class="count" role="status"></p><ol class="results"></ol></div>
+<p class="resume" hidden>Continue from <a></a></p></div>
+<ol class="path big">
+<li class="band b1"><div class="head"><h2>You have a normal user</h2><p>The starting point: a domain user with no special rights.</p></div><ol><li><a href="AD-Enumeration-Cheatsheet.html"><h3 dir="ltr">Enumeration</h3><p>Learn everything about the domain: users, computers, ACLs, GPOs and trusts, with PowerView and the AD Module side by side.</p><small>107 sections</small></a></li><li><a href="Windows-Local-PrivEsc.html"><h3 dir="ltr">Windows Local PrivEsc</h3><p>From an ordinary user on a Windows machine to SYSTEM: stored passwords, privileges, services, tasks and DLLs.</p><small>160 sections</small></a></li><li><a href="AD-Privilege-Escalation.html"><h3 dir="ltr">AD Privilege Escalation</h3><p>Raise your privileges inside the domain: Kerberoasting, AS-REP, gMSA, dMSA, LAPS, Shadow Credentials and GPO.</p><small>49 sections</small></a></li></ol></li>
+<li class="band b2"><div class="head"><h2>You are admin on a machine</h2><p>Each machine you enter may hold stronger credentials than yours.</p></div><ol><li><a href="AD-Lateral-Movement.html"><h3 dir="ltr">Lateral Movement</h3><p>Move from machine to machine, reusing credentials until you reach a domain admin.</p><small>18 sections</small></a></li><li><a href="AD-Credential-Dumping.html"><h3 dir="ltr">Credential Dumping</h3><p>Extract credentials from LSASS, SAM, LSA Secrets and NTDS.dit, plus DCSync.</p><small>16 sections</small></a></li><li><a href="AD-Kerberos-Delegation.html"><h3 dir="ltr">Kerberos Delegation</h3><p>Abuse all three kinds of delegation: Unconstrained, Constrained and RBCD.</p><small>35 sections</small></a></li></ol></li>
+<li class="band b3"><div class="head"><h2>You are Domain Admin</h2><p>Hold on to your access, then go on to the rest of the forest.</p></div><ol><li><a href="AD-Domain-Persistence.html"><h3 dir="ltr">Domain Persistence</h3><p>Keep your access after Domain Admin: forged tickets, DSRM, AdminSDHolder and ACL backdoors.</p><small>63 sections</small></a></li><li><a href="AD-Trusts-Cross-Forest.html"><h3 dir="ltr">Trusts and Cross-Forest</h3><p>Cross from child to parent, and from one forest to another, through trusts.</p><small>29 sections</small></a></li></ol></li>
+<li class="band b0"><div class="head"><h2>At any stage</h2><p>Tools and tips that are not tied to one step.</p></div><ol><li><a href="AD-Operational-Tips.html"><h3 dir="ltr">Operational Tips</h3><p>Loading and moving tools, pivoting and dealing with protections. Useful at every stage.</p><small>20 sections</small></a></li></ol></li>
+</ol>
+<section class="key"><h2>OPSEC levels</h2><dl><div><dt><span class="sig low"></span>Quiet</dt><dd>Hard to detect, close to normal administration traffic.</dd></div><div><dt><span class="sig med"></span>Medium</dt><dd>May be logged in MDI or a SIEM.</dd></div><div><dt><span class="sig high"></span>Loud</dt><dd>Easily detected by MDI, EDR or the event logs.</dd></div></dl><p>For labs and authorized tests only.</p></section>
+</main>
+<dialog class="search" aria-label="Search the notes"><form method="dialog"><input type="search" autocomplete="off" spellcheck="false" placeholder="For example RBCD, DCSync or password" aria-label="Search the notes"><button>Close</button></form><p class="count" role="status"></p><ol class="results"></ol></dialog>
+<dialog class="zoom" aria-label="Enlarged image"><form method="dialog"><button>Close</button></form><div tabindex="0"><img alt=""></div></dialog>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
