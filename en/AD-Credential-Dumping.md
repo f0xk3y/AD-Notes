@@ -321,6 +321,59 @@ reg query HKLM\SYSTEM\CurrentControlSet\Control\Lsa /v LsaCfgFlags
 
 📌 **Bypass without a reboot (tools):** some tools **patch LSASS in memory** to bring back caching of cleartext credentials without disabling Credential Guard or rebooting: [BypassCredGuard](https://github.com/wh0amitz/BypassCredGuard) and [NativeBypassCredGuard](https://github.com/ricardojoserf/NativeBypassCredGuard). They modify `WDigest`/`UseLogonCredential` in LSASS memory → after that, every new logon leaves readable credentials. 🔴 Patching LSASS is heavily monitored.
 
+## Why does `Rubeus tgtdeleg` fail with Credential Guard?
+
+[![GitHub](https://img.shields.io/badge/GitHub-GhostPack%2FRubeus-181717?logo=github)](https://github.com/GhostPack/Rubeus)
+
+📌 **The idea:** `tgtdeleg` gets a usable TGT for the current user **without admin and without a password**. But it depends on **Unconstrained Delegation**, and Credential Guard blocks that on the client side.
+
+**How does it work?**
+1. It asks Windows (through SSPI) to authenticate with delegation to a service on a machine that has Unconstrained Delegation. The default in the Rubeus code is `cifs` on the DC.
+2. Windows gets a **forwarded TGT** and puts it, encrypted, inside the **AP-REQ**, as if it were going to the service.
+3. Rubeus takes the AP-REQ locally and never sends it.
+4. It gets the service ticket's session key from the cache, decrypts with it and pulls out the TGT.
+
+**Credential Guard breaks it at step 2:**
+- The TGT's session key is protected inside **LSAIso**, a process isolated by virtualization that not even SYSTEM can read.
+- A forwarded TGT has to travel with its session key, so the key would leave the isolation. Microsoft documents that Credential Guard blocks Kerberos Unconstrained Delegation completely.
+- The result: the AP-REQ comes out with no TGT inside, so Rubeus has nothing to extract.
+
+**What stops and what still works?**
+
+| Technique | With Credential Guard | Note |
+|---|---|---|
+| `tgtdeleg` | ❌ | And every command that relies on it: `diamond /tgtdeleg`, `kerberoast /usetgtdeleg` and `kerberoast /rc4opsec` |
+| Dumping a TGT from LSASS | ❌ | The ticket may come out, but its session key is not usable |
+| NT hashes of domain users from LSASS | ❌ | The exception: credentials the user typed for NTLM authentication are not protected |
+| `asktgt` with a password or hash you have | ✅ | Rubeus talks to the KDC itself, so the session key comes back to it and never goes through LSAIso |
+| Normal `kerberoast` | ✅ | It requests ordinary service tickets |
+| Service tickets from the cache | ✅ | Not protected (4️⃣). Without admin you only see the tickets of your own session |
+| SAM hashes | ✅ | Not protected, but you need admin |
+
+**The alternative if you have the account's password or key:** you do not need `tgtdeleg` at all.
+
+```powershell
+Rubeus.exe asktgt /user:<USER> /password:<PASSWORD> /domain:<DOMAIN> /nowrap
+Rubeus.exe asktgt /user:<USER> /aes256:<AES256_KEY> /domain:<DOMAIN> /nowrap
+```
+
+**Make sure this is really the reason:**
+
+```powershell
+# True = Credential Guard is running
+(Get-CimInstance -ClassName Win32_DeviceGuard -Namespace root\Microsoft\Windows\DeviceGuard).SecurityServicesRunning -contains 1
+```
+
+📌 **Explanation:** `SecurityServicesRunning` can return more than one number, and **1** is Credential Guard. It is **on by default** from Windows 11 22H2 and Server 2025 on domain-joined machines (not DCs) when the hardware and license qualify.
+
+**If it says False, `tgtdeleg` can still fail because:**
+- The user is a member of **Protected Users**.
+- The account has **"Account is sensitive and cannot be delegated"**.
+- The target does not have Unconstrained Delegation. Try `/target:<SPN>` with a service that does.
+- The shell has no TGT at all, such as WinRM with a Network logon. Check with `klist`.
+
+🕵️ **OPSEC:** 🟢 `tgtdeleg` itself does not touch LSASS memory, and it requests tickets through Windows. 🟡 `asktgt` talks to the KDC on port 88 from a process other than `lsass.exe`, which is detectable. Use `/aes256` instead of RC4 if you have the key.
+
 ---
 
 # 4️⃣ Service Tickets (even with Credential Guard)
@@ -396,7 +449,7 @@ impacket-secretsdump -ntds ntds.dit -system system.save LOCAL
 
 # 📚 References
 
-- [Microsoft – How Credential Guard works](https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/how-it-works)
+- [Microsoft – How Credential Guard works](https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/how-it-works) · [Considerations and known issues](https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/considerations-known-issues) · [Rubeus – tgtdeleg](https://github.com/GhostPack/Rubeus#tgtdeleg)
 - [nanodump](https://github.com/fortra/nanodump) · [PPLBlade](https://github.com/tastypepperoni/PPLBlade) · [Unit42 – Bypassing PPL](https://unit42.paloaltonetworks.com/bypassing-windows-ppl-pplhost/): LSASS dump under protection
 - [BypassCredGuard](https://github.com/wh0amitz/BypassCredGuard) · [NativeBypassCredGuard](https://github.com/ricardojoserf/NativeBypassCredGuard): getting past Credential Guard
 - [HackBrowserData](https://github.com/moonD4rk/HackBrowserData): browser credentials

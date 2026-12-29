@@ -321,6 +321,59 @@ reg query HKLM\SYSTEM\CurrentControlSet\Control\Lsa /v LsaCfgFlags
 
 📌 **تخطّي من غير reboot (أدوات):** فيه أدوات بتعمل **patch للـ LSASS في الذاكرة** عشان ترجّع caching الـ cleartext credentials من غير ما تقفل Credential Guard ولا تعمل reboot — [BypassCredGuard](https://github.com/wh0amitz/BypassCredGuard) و [NativeBypassCredGuard](https://github.com/ricardojoserf/NativeBypassCredGuard). بتعدّل `WDigest`/`UseLogonCredential` في ذاكرة الـ LSASS ← بعدها أي logon جديد بيسيب credentials تتقرأ. 🔴 patch للـ LSASS = مراقَب بشدة.
 
+## ليه `Rubeus tgtdeleg` بيفشل مع Credential Guard؟
+
+[![GitHub](https://img.shields.io/badge/GitHub-GhostPack%2FRubeus-181717?logo=github)](https://github.com/GhostPack/Rubeus)
+
+📌 **الفكرة:** `tgtdeleg` بيجيب TGT قابل للاستخدام لليوزر الحالي **من غير admin ومن غير password**. بس هو معتمد على **Unconstrained Delegation**، والـ Credential Guard بيمنعها من جهة الـ client.
+
+**بيشتغل إزاي؟**
+1. يطلب من Windows (عن طريق SSPI) يعمل authentication مع delegation لخدمة على جهاز عليه Unconstrained Delegation. الافتراضي في كود Rubeus هو `cifs` على الـ DC.
+2. Windows يجيب **forwarded TGT** ويحطه متشفّر جوه الـ **AP-REQ**، كأنه هيبعته للخدمة.
+3. Rubeus ياخد الـ AP-REQ محليًا، من غير ما يبعته.
+4. يجيب الـ session key بتاع الـ service ticket من الـ cache، ويفك بيه التشفير ويطلّع الـ TGT.
+
+**الـ Credential Guard بيكسره في الخطوة 2:**
+- الـ session key بتاع الـ TGT محمي جوه **LSAIso**، وهي process معزولة بالـ virtualization، وحتى SYSTEM مايقدرش يقرا منها.
+- الـ forwarded TGT لازم يتبعت ومعاه الـ session key بتاعه، يعني الـ key هيخرج بره العزل. ومايكروسوفت موثّقة إن Credential Guard بيمنع الـ Unconstrained Delegation في Kerberos خالص.
+- النتيجة: الـ AP-REQ بيطلع من غير TGT جواه، ومفيش حاجة Rubeus يستخرجها.
+
+**إيه اللي بيقف وإيه اللي بيشتغل؟**
+
+| الـ technique | مع Credential Guard | ملاحظة |
+|---|---|---|
+| `tgtdeleg` | ❌ | وكمان أي أمر بيعتمد عليه: `diamond /tgtdeleg` و `kerberoast /usetgtdeleg` و `kerberoast /rc4opsec` |
+| dump للـ TGT من LSASS | ❌ | التذكرة ممكن تطلع، بس الـ session key مش هينفع تستخدمه |
+| NT hashes بتاعة يوزرز الدومين من LSASS | ❌ | الاستثناء: credentials اليوزر كتبها بنفسه لـ NTLM authentication مش محمية |
+| `asktgt` بـ password أو hash معاك | ✅ | Rubeus بيكلّم الـ KDC بنفسه، فالـ session key بيرجعله هو ومش بيعدّي على LSAIso |
+| `kerberoast` العادي | ✅ | بيطلب service tickets عادية |
+| Service tickets من الـ cache | ✅ | مش محمية (4️⃣). من غير admin بتشوف تذاكر الـ session بتاعتك بس |
+| SAM hashes | ✅ | مش محمية، بس محتاجة admin |
+
+**البديل لو معاك password أو key الحساب:** مش محتاج `tgtdeleg` أصلًا.
+
+```powershell
+Rubeus.exe asktgt /user:<USER> /password:<PASSWORD> /domain:<DOMAIN> /nowrap
+Rubeus.exe asktgt /user:<USER> /aes256:<AES256_KEY> /domain:<DOMAIN> /nowrap
+```
+
+**اتأكد إن ده السبب فعلًا:**
+
+```powershell
+# True = Credential Guard شغّال
+(Get-CimInstance -ClassName Win32_DeviceGuard -Namespace root\Microsoft\Windows\DeviceGuard).SecurityServicesRunning -contains 1
+```
+
+📌 **الشرح:** `SecurityServicesRunning` ممكن يرجّع أكتر من رقم، والـ **1** هو Credential Guard. وهو **شغّال افتراضيًا** من Windows 11 22H2 و Server 2025 على الأجهزة اللي في الدومين (غير الـ DCs) لو الجهاز والـ license مناسبين.
+
+**لو طلع False، `tgtdeleg` ممكن يفشل برضه لأن:**
+- اليوزر عضو في **Protected Users**.
+- الحساب عليه **"Account is sensitive and cannot be delegated"**.
+- الـ target مش عليه Unconstrained Delegation. جرّب `/target:<SPN>` لخدمة عليها.
+- الـ shell مفيهوش TGT أصلًا، زي WinRM بـ Network logon. اتأكد بـ `klist`.
+
+🕵️ **OPSEC:** 🟢 `tgtdeleg` نفسه مش بيلمس LSASS memory، وبيطلب تذاكر عن طريق Windows. 🟡 `asktgt` بيكلّم الـ KDC على port 88 من process غير `lsass.exe`، وده بيتكشف. استخدم `/aes256` بدل RC4 لو معاك الـ key.
+
 ---
 
 # 4️⃣ Service Tickets (حتى مع Credential Guard)
@@ -396,7 +449,7 @@ impacket-secretsdump -ntds ntds.dit -system system.save LOCAL
 
 # 📚 المراجع
 
-- [Microsoft – How Credential Guard works](https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/how-it-works)
+- [Microsoft – How Credential Guard works](https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/how-it-works) · [Considerations and known issues](https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/considerations-known-issues) · [Rubeus – tgtdeleg](https://github.com/GhostPack/Rubeus#tgtdeleg)
 - [nanodump](https://github.com/fortra/nanodump) · [PPLBlade](https://github.com/tastypepperoni/PPLBlade) · [Unit42 – Bypassing PPL](https://unit42.paloaltonetworks.com/bypassing-windows-ppl-pplhost/) — LSASS dump تحت الحماية
 - [BypassCredGuard](https://github.com/wh0amitz/BypassCredGuard) · [NativeBypassCredGuard](https://github.com/ricardojoserf/NativeBypassCredGuard) — تخطّي Credential Guard
 - [HackBrowserData](https://github.com/moonD4rk/HackBrowserData) — credentials المتصفحات

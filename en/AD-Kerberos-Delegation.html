@@ -326,6 +326,9 @@ smbclient.py -k -no-pass north.sevenkingdoms.local/Administrator@winterfell</cod
 <p class="k k-note"><strong>The idea:</strong> if you are running <strong>as</strong> the service account (for example a shell from the web app it runs) and do not have its password, <strong><code>tgtdeleg</code></strong> abuses GSS-API and gives you a <strong>valid TGT (with the session key)</strong> for the current user <strong>without elevation</strong>, and then you use <code>s4u</code> with it.</p>
 <div class="code" dir="ltr"><button type="button" class="copy" lang="en">Copy</button><pre tabindex="0"><code>Rubeus.exe tgtdeleg /nowrap
 Rubeus.exe s4u /ticket:&lt;TGT from tgtdeleg&gt; /impersonateuser:Administrator /msdsspn:&quot;CIFS/dcorp-mssql.dollarcorp.moneycorp.LOCAL&quot; /ptt</code></pre></div>
+<blockquote>
+<p class="k k-ref"><strong><code>tgtdeleg</code> failed?</strong> Credential Guard is the usual reason. The cause and the alternatives are in <a href="AD-Credential-Dumping.html">AD-Credential-Dumping</a>, section 3.</p>
+</blockquote>
 <h3 id="AD-Kerberos-Delegation-s17">2.4 The big trick: <code>/altservice</code> (the SPN is not encrypted) <a class="anchor" href="#AD-Kerberos-Delegation-s17" aria-label="Link to this section">#</a></h3>
 <p class="k k-note"><strong>The idea:</strong> the service name (<code>sname</code>) in the TGS sits <strong>outside the encrypted part</strong> → you can request a ticket for an allowed service (such as <code>TIME</code>) and rename it to any other service <strong>on the same machine</strong> (they are all encrypted with the same machine account key).</p>
 <div class="table" tabindex="0"><table><thead><tr>
