@@ -10,8 +10,8 @@
 <a href="https://f0xk3y.github.io/AD-Notes/en/"><img src="docs/read-en.png" alt="Read in English" height="40"></a>&nbsp;&nbsp;<a href="https://f0xk3y.github.io/AD-Notes/"><img src="docs/read-ar.png" alt="اقرأ بالعربي" height="40"></a>
 
 ![9 notes](https://img.shields.io/badge/notes-9-4d606b)
-![506 sections](https://img.shields.io/badge/sections-506-4d606b)
-![402 command blocks](https://img.shields.io/badge/command_blocks-402-4d606b)
+![507 sections](https://img.shields.io/badge/sections-507-4d606b)
+![407 command blocks](https://img.shields.io/badge/command_blocks-407-4d606b)
 ![2 languages](https://img.shields.io/badge/languages-AR_%7C_EN-4d606b)
 ![Works offline](https://img.shields.io/badge/works-offline-1f7a4d)
 
@@ -59,12 +59,12 @@ flowchart LR
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/blocks-dark.png">
-  <img src="docs/blocks-light.png" alt="Command blocks per note: Windows Local PrivEsc 140, Enumeration 93, Domain Persistence 38, Kerberos Delegation 37, AD Privilege Escalation 32, Trusts 19, Credential Dumping 17, Operational Tips 17, Lateral Movement 9">
+  <img src="docs/blocks-light.png" alt="Command blocks per note: Windows Local PrivEsc 145, Enumeration 93, Domain Persistence 38, Kerberos Delegation 37, AD Privilege Escalation 32, Trusts 19, Credential Dumping 17, Operational Tips 17, Lateral Movement 9">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/opsec-dark.png">
-  <img src="docs/opsec-light.png" alt="OPSEC ratings across the notes: 62 quiet, 59 medium, 54 loud">
+  <img src="docs/opsec-light.png" alt="OPSEC ratings across the notes: 62 quiet, 60 medium, 55 loud">
 </picture>
 
 **OPSEC levels:** 🟢 quiet, close to normal administration traffic. 🟡 medium, may be logged in MDI or a SIEM. 🔴 loud, easily detected by MDI, EDR or the event logs.
